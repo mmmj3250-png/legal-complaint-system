@@ -4,10 +4,46 @@ import plotly.express as px
 from database import init_db, add_complaint, get_all_complaints, get_frequent_professionals
 from ai_utils import calculate_priority, extract_patterns
 
+# Page configuration
 st.set_page_config(
     page_title="Legal Complaint System",
     page_icon="⚖️",
     layout="wide"
+)
+
+# ========== BACKGROUND IMAGE ==========
+st.markdown(
+    """
+    <style>
+    .stApp {
+        background-image: url("https://i.postimg.cc/SK2zznSq/1bcbd89ed28c35c1aba66321df3668c2.jpg");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+    }
+
+    /* White transparent overlay so text remains readable */
+    .stApp::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(255, 255, 255, 0.78);
+        z-index: 0;
+    }
+
+    /* Keep all content above the overlay */
+    .stApp > header,
+    .stApp > div {
+        position: relative;
+        z-index: 1;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True
 )
 
 # Initialize database
